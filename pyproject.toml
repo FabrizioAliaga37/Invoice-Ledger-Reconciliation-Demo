@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-matching-core"
+version = "0.1.0"
+description = "Deterministic Python invoice-to-ledger matching core with named rules and reason codes."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf>=6.0,<8",
+    "pydantic>=2.10,<3",
+    "openai>=3.69.1,<4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
